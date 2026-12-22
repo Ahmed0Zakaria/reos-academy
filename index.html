@@ -145,6 +145,7 @@ nav .btn{min-height:44px;padding:0 18px}
 .course .more:hover{filter:brightness(1.1)}
 .plhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
 .plhead .subh{margin-top:0}
+.plsw{display:flex;gap:10px;flex-wrap:wrap}
 .tsoon{background:#ffe3d9;color:#a8361b}
 .course.soon{border-style:dashed}
 .course a.more{text-decoration:none;display:inline-flex;align-items:center}
@@ -332,7 +333,7 @@ footer .logo{color:#fff}
   </div>
   <h3 class="subh" data-i="startT">Start here</h3>
   <div class="start" id="start"></div>
-  <div class="plhead"><h3 class="subh" data-i="plansT">Monthly plans</h3><div class="seg" role="group"><button type="button" id="m1" aria-pressed="true" data-i="mo1">Monthly</button><button type="button" id="m3" aria-pressed="false" data-i="mo3">3 months, save 10%</button></div></div>
+  <div class="plhead"><h3 class="subh" data-i="plansT">Monthly plans</h3><div class="plsw"><div class="seg" role="group"><button type="button" id="m1" aria-pressed="true" data-i="mo1">Monthly</button><button type="button" id="m3" aria-pressed="false" data-i="mo3">3 months, save 10%</button></div><div class="seg" role="group"><button type="button" data-cur="SAR" aria-pressed="true">SAR</button><button type="button" data-cur="USD" aria-pressed="false">USD</button></div></div></div>
   <div class="plans" id="plans" style="margin-top:14px"></div>
   <div class="pays"><span data-i="payBy">Pay by</span><span class="chip">mada</span><span class="chip">Visa</span><span class="chip">Mastercard</span><span class="chip">Apple Pay</span><span class="chip">STC Pay</span></div>
   <p class="note" data-i="pNote">Prices and payment options shown are samples for this preview.</p>
@@ -524,7 +525,7 @@ function renderPlans(){
   const perS=cur=="SAR"?`${num(Math.round(per))}<small> ${esc(t("sar"))} ${esc(t("perL"))}</small>`:`$${per.toFixed(2)}<small> ${esc(t("perL"))}</small>`;
   const cu=v=>cur=="SAR"?`${num(v)} ${t("sar")}`:`$${num(v)}`;
   return `<div class="plan${p.pop?" pop":""}">${p.pop?`<span class="badge">${esc(t("popular"))}</span>`:""}<h3>${esc(x[0])}</h3><span style="color:var(--soft);font-size:15px">${esc(x[1])}</span><div class="per">${perS}</div><div class="tot"><span class="ltr">${cu(tot)}</span> ${esc(term==1?t("perM"):t("per3"))}${term==3?` <s class="ltr">${cu(base*3)}</s><span class="save ltr">−${cu(base*3-tot)}</span>`:""}</div><ul>${x[2].map(i=>`<li>${chk}<span>${esc(i)}</span></li>`).join("")}</ul><button class="btn ${p.pop?"b-cta":"b-ghost"}" type="button" data-t="pack">${esc(t("choose"))}</button></div>`}).join("");
-  $("#cSAR").setAttribute("aria-pressed",cur=="SAR");$("#cUSD").setAttribute("aria-pressed",cur=="USD");
+  $("#cSAR").setAttribute("aria-pressed",cur=="SAR");$$("[data-cur]").forEach(b=>b.setAttribute("aria-pressed",cur==b.dataset.cur));$("#cUSD").setAttribute("aria-pressed",cur=="USD");
   $("#m1").setAttribute("aria-pressed",term==1);$("#m3").setAttribute("aria-pressed",term==3);
 }
 function renderWho(){
@@ -595,6 +596,7 @@ $("#tzEg").addEventListener("click",()=>{tz="eg";renderSlots()});
 $("#crs").addEventListener("change",e=>{S.course=e.target.value});
 document.addEventListener("click",e=>{
   const f=e.target.closest("#cf button");if(f){filt=f.dataset.f;renderCourses();return}
+  const cb=e.target.closest("[data-cur]");if(cb){cur=cb.dataset.cur;renderPlans();return}
   const b=e.target.closest("[data-t]");if(b){pick(b.dataset.t);return}
   const m=e.target.closest("button.more");if(m){S.course=m.dataset.c;$("#crs").value=S.course;if(!S.type)S.type="pack";if(step==3)step=0;renderWho();showStep();$("#book").scrollIntoView();return}
   const k=e.target.closest("#type .opt");if(k){S.type=k.dataset.k;if(S.type=="meet")S.who="child";renderWho();$("#err").textContent="";return}
