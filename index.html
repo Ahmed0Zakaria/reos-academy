@@ -136,7 +136,13 @@ nav .btn{min-height:44px;padding:0 18px}
 .subh{margin-top:32px;font-size:19px}
 .course .tag{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:8px;padding:3px 10px}
 .course .tag svg{color:var(--tealk);flex:none}
-.course .tag.tsoon{border-color:transparent}
+.course .tag.tsoon{border-color:transparent;background:var(--pale);color:var(--tealk)}
+.course{border-top:4px solid var(--tealk)}
+.course.soon{border-top-style:dashed}
+.course h3{display:flex;align-items:center;gap:10px}
+.course h3 svg{color:var(--tealk);flex:none}
+.course .more{background:light-dark(var(--teal),#6fd0c8);color:light-dark(#fff,#0b1416);padding:0 18px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.course .more:hover{filter:brightness(1.1)}
 .plhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
 .plhead .subh{margin-top:0}
 .tsoon{background:#ffe3d9;color:#a8361b}
@@ -500,11 +506,13 @@ const at=(day,s)=>{const[y,m,d]=(day||ymd(days[0])).split("-").map(Number);const
 const fmtT=(day,s,z=tz)=>at(day,s).toLocaleTimeString(L=="ar"?"ar-SA-u-nu-latn":"en-US",{hour:"numeric",minute:"2-digit",timeZone:z=="sa"?"Asia/Riyadh":"Africa/Cairo"});
 const fmtD=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d,12).toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"})};
 const ICA='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',ICL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4"/></svg>';
+const CI={"phonics": "<rect x=\"3\" y=\"11\" width=\"8\" height=\"8\" rx=\"1.5\"/><rect x=\"13\" y=\"11\" width=\"8\" height=\"8\" rx=\"1.5\"/><rect x=\"8\" y=\"3\" width=\"8\" height=\"8\" rx=\"1.5\"/><path d=\"M10.5 9l1.5-4 1.5 4M11 7.8h2\"/>", "kids": "<path d=\"M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z\"/>", "teens": "<path d=\"M6 8h12l-1 12H7z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/><path d=\"M10 13h4\"/>", "school": "<path d=\"M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z\"/><path d=\"M4 20a2 2 0 0 0 2 1h13v-3\"/><path d=\"M9 8h6\"/>", "young": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5\"/><path d=\"M22 9v6\"/>", "writing": "<path d=\"M14 4l6 6-10 10H4v-6z\"/><path d=\"M12 6l6 6\"/>", "speak": "<path d=\"M4 5h11v8H8l-4 3z\"/><path d=\"M15 9h5v8l-3-2h-5v-2\"/>", "ladies": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M12 13s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z\"/>", "business": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18\"/>"};
+const cico=id=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CI[id]||""}</svg>`;
 const chk='<svg width="14" height="14"><use href="#chk"/></svg>';
 const money=(sar,usd)=>cur=="SAR"?`${num(sar)} ${t("sar")}`:`$${num(usd)}`;
 function renderCourses(){
   $("#cf").innerHTML=[["all","fAll"],["kids","fKids"],["teens","fTeens"],["young","fYoung"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${filt==k}">${esc(t(l))}</button>`).join("");
-  $("#clist").innerHTML=C.filter(c=>filt=="all"||c.g.includes(filt)).map(c=>{const x=c[L];return `<article class="course${c.soon?" soon":""}"><div class="tags"><span class="tag">${ICA}${esc(x[1])}</span><span class="tag ltr">${ICL}${esc(c.lv)}</span>${c.soon?`<span class="tag tsoon">${esc(t("soon"))}</span>`:""}</div><h3>${esc(x[0])}</h3><p>${esc(x[2])}</p><ul>${x[3].map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${c.soon?`<a class="more" href="https://wa.me/${WA}?text=${encodeURIComponent(t("waSoon"))}" target="_blank" rel="noopener">${esc(t("notify"))} ${L=="ar"?"←":"→"}</a>`:`<button class="more" type="button" data-c="${c.id}">${esc(t("book"))} ${L=="ar"?"←":"→"}</button>`}</article>`}).join("");
+  $("#clist").innerHTML=C.filter(c=>filt=="all"||c.g.includes(filt)).map(c=>{const x=c[L];return `<article class="course${c.soon?" soon":""}"><div class="tags"><span class="tag">${ICA}${esc(x[1])}</span><span class="tag ltr">${ICL}${esc(c.lv)}</span>${c.soon?`<span class="tag tsoon">${esc(t("soon"))}</span>`:""}</div><h3>${cico(c.id)}<span>${esc(x[0])}</span></h3><p>${esc(x[2])}</p><ul>${x[3].map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${c.soon?`<a class="more" href="https://wa.me/${WA}?text=${encodeURIComponent(t("waSoon"))}" target="_blank" rel="noopener">${esc(t("notify"))} ${L=="ar"?"←":"→"}</a>`:`<button class="more" type="button" data-c="${c.id}">${esc(t("book"))} ${L=="ar"?"←":"→"}</button>`}</article>`}).join("");
   $("#fcourses").innerHTML=C.map(c=>`<li><a href="#courses">${esc(c[L][0])}${c.soon?` (${esc(t("soon"))})`:""}</a></li>`).join("");
   $("#crs").innerHTML=C.filter(c=>!c.soon).map(c=>`<option value="${c.id}">${esc(c[L][0])}</option>`).join("");
   if(S.course)$("#crs").value=S.course;
