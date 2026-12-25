@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("reos-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var l=localStorage.getItem("nbe-lang");if(l=="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms and Conditions · Reo's Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1416);--ink:light-dark(#13252a,#eef4f3);--soft:light-dark(#53666b,#a9bcbe);--teal:#0d3b40;--tealk:light-dark(#0f5c63,#6fd0c8);--pale:light-dark(#eef6f5,#11201f);--line:light-dark(#dbe6e5,#24383b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.9}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px);z-index:5}
+.nav{max-width:860px;margin-inline:auto;display:flex;align-items:center;gap:12px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:inherit;margin-inline-end:auto}
+.logo svg{width:34px;height:34px}
+button,.back{min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+header{background:var(--teal);color:#fff;padding:56px max(5vw,16px) 48px}
+header .in{max-width:860px;margin-inline:auto}
+h1{margin:0;font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-.02em}
+[dir=rtl] h1{letter-spacing:0;line-height:1.4}
+.upd{color:#9cc3c0;margin:10px 0 0;font-size:15px}
+.intro{color:#c9e1df;margin:16px 0 0;font-size:18px;max-width:62ch}
+main{max-width:860px;margin-inline:auto;padding:36px max(5vw,16px) 72px}
+section{padding:22px 0;border-bottom:1px solid var(--line);animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+section:nth-child(n){animation-delay:calc(var(--i,0) * 40ms)}
+h2{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:20px}
+h2 span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--pale);color:var(--tealk);font-size:14px}
+p,ul{margin:0;color:var(--soft)}ul{padding-inline-start:20px;display:grid;gap:6px}
+.lang-ar,[dir=rtl] .lang-en{display:none}[dir=rtl] .lang-ar{display:block}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--soft);font-size:14px}
+footer .in{max-width:860px;margin-inline:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--tealk)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav">
+  <a class="logo" href="./"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#0f5c63"/><path d="M8 25c5-9 15-9 20 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M10 25V14M26 25V14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="18" cy="11" r="2.6" fill="#ff6b4a"/></svg><span class="lang-en">Reo's Academy</span><span class="lang-ar">أكاديمية ريوس</span></a>
+  <button type="button" id="lang"></button>
+  <a class="back" href="./"><span class="lang-en">← Home</span><span class="lang-ar">الرئيسية →</span></a>
+</div></nav>
+<div class="lang-en"><header><div class="in" id="hen"></div></header><main id="men"></main></div>
+<div class="lang-ar"><header><div class="in" id="har"></div></header><main id="mar"></main></div>
+<template id="en"><h1>Terms and Conditions</h1><p class="upd">Last updated: 25 December 2026</p><p class="intro">These terms apply when you book a placement test, starter pack, package or parent meeting with Reo&#x27;s Academy. By sending a booking request, you agree to them.</p><section><h2><span>1</span>Bookings</h2><ul><li>You can request a booking on our website or on WhatsApp. A booking is confirmed only when we confirm it with you on WhatsApp.</li><li>Bookings for learners under 18 must be made by a parent or guardian.</li></ul></section><section><h2><span>2</span>Placement test</h2><p>The placement test is a 30-minute live session with a professional teacher. It is included in every package and helps us place the learner in the right level and sub-level.</p></section><section><h2><span>3</span>Lessons and packages</h2><ul><li>The starter pack is 2 live lessons of 1 hour each.</li><li>Packages are monthly or for 3 months. Each package includes 8 lessons a month.</li><li>Group, small group and speaking bundle lessons are 1.5 hours. One-on-one lessons are 1 hour.</li><li>Lessons take place live online. The learner needs a phone, tablet or laptop and a stable internet connection.</li></ul></section><section><h2><span>4</span>Prices and payment</h2><ul><li>Prices are shown in US dollars with the Saudi riyal amount under them.</li><li>Packages are paid in advance through the secure payment link we send you. A place in a group is held once payment is received.</li></ul></section><section><h2><span>5</span>Rescheduling and missed lessons</h2><ul><li>One-on-one lessons can be rescheduled free of charge up to 12 hours before the lesson.</li><li>Group lessons follow a fixed timetable and cannot be rescheduled. A missed group lesson is not carried over.</li><li>If we cancel a lesson, we will offer another time or a credit for that lesson.</li></ul></section><section><h2><span>6</span>Cancellations and refunds</h2><p>You can cancel a package for a full refund before its first lesson. After lessons have started, the remaining lessons in a package are not refundable, except when we cancel them.</p></section><section><h2><span>7</span>Progress and certificates</h2><p>Learners receive a progress report at every level and a certificate when they complete a level. Progress depends on regular attendance and practice.</p></section><section><h2><span>8</span>Conduct</h2><ul><li>We expect respectful behaviour from learners, parents and teachers. Parents of young children are asked to stay nearby during lessons.</li><li>The Ladies&#x27; Conversation Club is for women only and is taught by a female teacher.</li><li>We may end a booking if a learner&#x27;s behaviour seriously disrupts a class.</li></ul></section><section><h2><span>9</span>Our responsibility</h2><p>We do our best to deliver every lesson as planned. We are not responsible for lessons missed because of problems with the learner&#x27;s device or internet connection.</p></section><section><h2><span>10</span>Changes to these terms</h2><p>We may update these terms. The version on this page on the day you book applies to your booking.</p></section><section><h2><span>11</span>Contact</h2><ul><li>WhatsApp: +20 10 1234 5678</li><li>Email: hello@example.com</li></ul></section></template>
+<template id="ar"><h1>الشروط والأحكام</h1><p class="upd">آخر تحديث: 25 ديسمبر 2026</p><p class="intro">تنطبق هذه الشروط عند حجز اختبار تحديد المستوى أو باقة البداية أو إحدى الباقات أو اجتماع ولي الأمر مع أكاديمية ريوس. بإرسال طلب الحجز فإنك توافق عليها.</p><section><h2><span>1</span>الحجز</h2><ul><li>يمكنك طلب الحجز عبر موقعنا أو عبر واتساب، ولا يُعد الحجز مؤكداً إلا بعد تأكيده معك عبر واتساب.</li><li>يجب أن يقوم ولي الأمر بالحجز للطلاب دون 18 عاماً.</li></ul></section><section><h2><span>2</span>اختبار تحديد المستوى</h2><p>اختبار تحديد المستوى جلسة مباشرة مدتها 30 دقيقة مع معلم محترف، وهو مشمول في كل باقة ويساعدنا على وضع الطالب في المستوى والمستوى الفرعي المناسبين.</p></section><section><h2><span>3</span>الحصص والباقات</h2><ul><li>باقة البداية حصتان مباشرتان مدة كل منهما ساعة.</li><li>الباقات شهرية أو لمدة 3 أشهر، وتشمل كل باقة 8 حصص شهرياً.</li><li>حصص المجموعات والمجموعات الصغيرة وباقة المحادثة مدتها ساعة ونصف، والحصص الفردية مدتها ساعة.</li><li>تُقدَّم الحصص مباشرة عبر الإنترنت، ويحتاج الطالب إلى هاتف أو جهاز لوحي أو حاسوب واتصال إنترنت مستقر.</li></ul></section><section><h2><span>4</span>الأسعار والدفع</h2><ul><li>الأسعار معروضة بالدولار الأمريكي ومعها المبلغ بالريال السعودي.</li><li>تُدفع الباقات مقدماً عبر رابط الدفع الآمن الذي نرسله لك، ويُحجز المقعد في المجموعة بعد استلام الدفع.</li></ul></section><section><h2><span>5</span>تغيير المواعيد والحصص الفائتة</h2><ul><li>يمكن تغيير موعد الحصص الفردية مجاناً قبل الحصة بـ 12 ساعة.</li><li>حصص المجموعات تتبع جدولاً ثابتاً ولا يمكن تغيير موعدها، والحصة الجماعية الفائتة لا تُرحَّل.</li><li>إذا ألغينا حصة، سنعرض عليك موعداً آخر أو رصيداً مقابل تلك الحصة.</li></ul></section><section><h2><span>6</span>الإلغاء والاسترداد</h2><p>يمكنك إلغاء الباقة واسترداد المبلغ كاملاً قبل أول حصة فيها. بعد بدء الحصص، لا تُسترد قيمة الحصص المتبقية في الباقة إلا إذا ألغيناها نحن.</p></section><section><h2><span>7</span>التقدم والشهادات</h2><p>يحصل الطالب على تقرير تقدم في كل مستوى وشهادة عند إتمام كل مستوى، ويعتمد التقدم على الحضور المنتظم والممارسة.</p></section><section><h2><span>8</span>السلوك</h2><ul><li>نتوقع سلوكاً محترماً من الطلاب وأولياء الأمور والمعلمين، ونرجو من أولياء أمور الأطفال الصغار البقاء بالقرب منهم أثناء الحصص.</li><li>نادي المحادثة للسيدات مخصص للسيدات فقط وتقدّمه معلمة.</li><li>يحق لنا إنهاء الحجز إذا تسبب سلوك الطالب في إرباك الحصة بشكل كبير.</li></ul></section><section><h2><span>9</span>مسؤوليتنا</h2><p>نبذل قصارى جهدنا لتقديم كل حصة كما هو مخطط لها، ولسنا مسؤولين عن الحصص الفائتة بسبب مشكلات في جهاز الطالب أو اتصاله بالإنترنت.</p></section><section><h2><span>10</span>تعديل هذه الشروط</h2><p>قد نحدّث هذه الشروط، وتنطبق على حجزك النسخة المنشورة في هذه الصفحة يوم الحجز.</p></section><section><h2><span>11</span>التواصل</h2><ul><li>واتساب: ‎+20 10 1234 5678</li><li>البريد الإلكتروني: hello@example.com</li></ul></section></template>
+<footer><div class="in"><span>Reo's Academy © 2026</span><a href="privacy.html"><span class="lang-en">Privacy Policy</span><span class="lang-ar">سياسة الخصوصية</span></a></div></footer>
+<script>
+for(const l of ["en","ar"]){const f=document.getElementById(l).content.cloneNode(true);const h=document.getElementById("h"+l),m=document.getElementById("m"+l);[...f.querySelectorAll("h1,.upd,.intro")].forEach(e=>h.appendChild(e));[...f.querySelectorAll("section")].forEach((s,i)=>{s.style.setProperty("--i",i);m.appendChild(s)})}
+const b=document.getElementById("lang"),d=document.documentElement;
+const set=()=>{const ar=d.dir=="rtl";b.textContent=ar?"English":"العربية";document.title=(ar?"الشروط والأحكام · أكاديمية ريوس":"Terms and Conditions · Reo's Academy")};
+b.onclick=()=>{const ar=d.dir!="rtl";d.dir=ar?"rtl":"ltr";d.lang=ar?"ar":"en";try{localStorage.setItem("nbe-lang",ar?"ar":"en")}catch(e){}set()};set();
+</script>
+</body>
+</html>

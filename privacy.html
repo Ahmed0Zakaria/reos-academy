@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("reos-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var l=localStorage.getItem("nbe-lang");if(l=="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Reo's Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1416);--ink:light-dark(#13252a,#eef4f3);--soft:light-dark(#53666b,#a9bcbe);--teal:#0d3b40;--tealk:light-dark(#0f5c63,#6fd0c8);--pale:light-dark(#eef6f5,#11201f);--line:light-dark(#dbe6e5,#24383b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.9}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px);z-index:5}
+.nav{max-width:860px;margin-inline:auto;display:flex;align-items:center;gap:12px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:inherit;margin-inline-end:auto}
+.logo svg{width:34px;height:34px}
+button,.back{min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+header{background:var(--teal);color:#fff;padding:56px max(5vw,16px) 48px}
+header .in{max-width:860px;margin-inline:auto}
+h1{margin:0;font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-.02em}
+[dir=rtl] h1{letter-spacing:0;line-height:1.4}
+.upd{color:#9cc3c0;margin:10px 0 0;font-size:15px}
+.intro{color:#c9e1df;margin:16px 0 0;font-size:18px;max-width:62ch}
+main{max-width:860px;margin-inline:auto;padding:36px max(5vw,16px) 72px}
+section{padding:22px 0;border-bottom:1px solid var(--line);animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+section:nth-child(n){animation-delay:calc(var(--i,0) * 40ms)}
+h2{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:20px}
+h2 span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--pale);color:var(--tealk);font-size:14px}
+p,ul{margin:0;color:var(--soft)}ul{padding-inline-start:20px;display:grid;gap:6px}
+.lang-ar,[dir=rtl] .lang-en{display:none}[dir=rtl] .lang-ar{display:block}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--soft);font-size:14px}
+footer .in{max-width:860px;margin-inline:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--tealk)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav">
+  <a class="logo" href="./"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#0f5c63"/><path d="M8 25c5-9 15-9 20 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M10 25V14M26 25V14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="18" cy="11" r="2.6" fill="#ff6b4a"/></svg><span class="lang-en">Reo's Academy</span><span class="lang-ar">أكاديمية ريوس</span></a>
+  <button type="button" id="lang"></button>
+  <a class="back" href="./"><span class="lang-en">← Home</span><span class="lang-ar">الرئيسية →</span></a>
+</div></nav>
+<div class="lang-en"><header><div class="in" id="hen"></div></header><main id="men"></main></div>
+<div class="lang-ar"><header><div class="in" id="har"></div></header><main id="mar"></main></div>
+<template id="en"><h1>Privacy Policy</h1><p class="upd">Last updated: 25 December 2026</p><p class="intro">This policy explains what information Reo&#x27;s Academy collects when you use our website and lessons, how we use it and the choices you have.</p><section><h2><span>1</span>Who we are</h2><p>Reo&#x27;s Academy offers live online English lessons with professional teachers for children, teens and adults. You can contact us on WhatsApp or by email using the details at the end of this page.</p></section><section><h2><span>2</span>What we collect</h2><ul><li>Details you give us when you book: your name, WhatsApp number, the learner&#x27;s age and level, the course, package and time you choose, and any notes you add.</li><li>Learning information: attendance, placement test results, progress levels and progress reports.</li><li>Messages you send us on WhatsApp or by email.</li><li>Payments are handled by our payment provider. We do not see or store your full card details.</li></ul></section><section><h2><span>3</span>How we use it</h2><ul><li>To arrange placement tests, lessons and parent meetings, and to confirm them with you.</li><li>To send payment links, lesson links and reminders.</li><li>To prepare progress reports and follow up on each learner&#x27;s level.</li><li>To answer your questions and improve our courses.</li><li>To meet our legal and accounting obligations.</li></ul></section><section><h2><span>4</span>Children</h2><p>Bookings for learners under 18 must be made by a parent or guardian. We only collect the information we need to teach the child, and parents can ask to see, correct or delete it at any time.</p></section><section><h2><span>5</span>Sharing</h2><ul><li>We never sell your information. We share it only with services that help us run lessons, such as our video lesson platform, WhatsApp and our payment provider, and only as much as each one needs.</li><li>We may share information if the law requires it.</li></ul></section><section><h2><span>6</span>Lesson recordings</h2><p>We do not record lessons unless we tell you first and you agree.</p></section><section><h2><span>7</span>How long we keep it</h2><p>We keep your information while you study with us and for as long as we need it for legal and accounting reasons. After that we delete it.</p></section><section><h2><span>8</span>Your choices</h2><p>You can ask us to show you the information we hold about you, correct it, or delete it. You can also stop receiving reminders at any time. Contact us and we will reply as soon as we can.</p></section><section><h2><span>9</span>This website</h2><p>The website remembers your language and light or dark mode choice in your own browser. We do not use advertising trackers.</p></section><section><h2><span>10</span>Changes to this policy</h2><p>If we change this policy, we will update the date at the top of this page.</p></section><section><h2><span>11</span>Contact</h2><ul><li>WhatsApp: +20 10 1234 5678</li><li>Email: hello@example.com</li></ul></section></template>
+<template id="ar"><h1>سياسة الخصوصية</h1><p class="upd">آخر تحديث: 25 ديسمبر 2026</p><p class="intro">توضح هذه السياسة المعلومات التي تجمعها أكاديمية ريوس عند استخدامك لموقعنا وحصصنا، وكيف نستخدمها، والخيارات المتاحة لك.</p><section><h2><span>1</span>من نحن</h2><p>تقدم أكاديمية ريوس دروساً مباشرة في اللغة الإنجليزية عبر الإنترنت مع معلمين محترفين للأطفال والمراهقين والكبار. يمكنك التواصل معنا عبر واتساب أو البريد الإلكتروني من خلال البيانات في نهاية هذه الصفحة.</p></section><section><h2><span>2</span>ما المعلومات التي نجمعها</h2><ul><li>البيانات التي تقدمها عند الحجز: اسمك، ورقم واتساب، وعمر الطالب ومستواه، والدورة والباقة والموعد الذي تختاره، وأي ملاحظات تضيفها.</li><li>معلومات التعلم: الحضور، ونتائج اختبار تحديد المستوى، ومستويات التقدم، وتقارير التقدم.</li><li>الرسائل التي ترسلها إلينا عبر واتساب أو البريد الإلكتروني.</li><li>تتم المدفوعات عبر مزوّد الدفع، ولا نطّلع على بيانات بطاقتك الكاملة ولا نحتفظ بها.</li></ul></section><section><h2><span>3</span>كيف نستخدمها</h2><ul><li>لترتيب اختبارات تحديد المستوى والحصص واجتماعات أولياء الأمور وتأكيدها معك.</li><li>لإرسال روابط الدفع وروابط الحصص والتذكيرات.</li><li>لإعداد تقارير التقدم ومتابعة مستوى كل طالب.</li><li>للرد على أسئلتك وتطوير دوراتنا.</li><li>للوفاء بالتزاماتنا القانونية والمحاسبية.</li></ul></section><section><h2><span>4</span>الأطفال</h2><p>يجب أن يقوم ولي الأمر بحجز الحصص للطلاب دون 18 عاماً. نجمع فقط المعلومات التي نحتاجها لتدريس الطفل، ويمكن لولي الأمر طلب الاطلاع عليها أو تصحيحها أو حذفها في أي وقت.</p></section><section><h2><span>5</span>مشاركة المعلومات</h2><ul><li>لا نبيع معلوماتك أبداً. نشاركها فقط مع الخدمات التي تساعدنا في تقديم الحصص، مثل منصة الحصص المرئية وواتساب ومزوّد الدفع، وبالقدر الذي تحتاجه كل خدمة فقط.</li><li>قد نشارك المعلومات إذا طلب القانون ذلك.</li></ul></section><section><h2><span>6</span>تسجيل الحصص</h2><p>لا نسجّل الحصص إلا بعد إبلاغك وموافقتك.</p></section><section><h2><span>7</span>مدة الاحتفاظ بالمعلومات</h2><p>نحتفظ بمعلوماتك طوال فترة دراستك معنا، وللمدة التي نحتاجها لأسباب قانونية ومحاسبية، ثم نحذفها.</p></section><section><h2><span>8</span>خياراتك</h2><p>يمكنك أن تطلب منا عرض المعلومات التي نحتفظ بها عنك أو تصحيحها أو حذفها، كما يمكنك إيقاف التذكيرات في أي وقت. تواصل معنا وسنرد عليك في أقرب وقت.</p></section><section><h2><span>9</span>هذا الموقع</h2><p>يحفظ الموقع اختيارك للغة والوضع الفاتح أو الداكن في متصفحك فقط. لا نستخدم أدوات تتبع إعلانية.</p></section><section><h2><span>10</span>تعديل هذه السياسة</h2><p>إذا عدّلنا هذه السياسة، سنحدّث التاريخ في أعلى هذه الصفحة.</p></section><section><h2><span>11</span>التواصل</h2><ul><li>واتساب: ‎+20 10 1234 5678</li><li>البريد الإلكتروني: hello@example.com</li></ul></section></template>
+<footer><div class="in"><span>Reo's Academy © 2026</span><a href="terms.html"><span class="lang-en">Terms and Conditions</span><span class="lang-ar">الشروط والأحكام</span></a></div></footer>
+<script>
+for(const l of ["en","ar"]){const f=document.getElementById(l).content.cloneNode(true);const h=document.getElementById("h"+l),m=document.getElementById("m"+l);[...f.querySelectorAll("h1,.upd,.intro")].forEach(e=>h.appendChild(e));[...f.querySelectorAll("section")].forEach((s,i)=>{s.style.setProperty("--i",i);m.appendChild(s)})}
+const b=document.getElementById("lang"),d=document.documentElement;
+const set=()=>{const ar=d.dir=="rtl";b.textContent=ar?"English":"العربية";document.title=(ar?"سياسة الخصوصية · أكاديمية ريوس":"Privacy Policy · Reo's Academy")};
+b.onclick=()=>{const ar=d.dir!="rtl";d.dir=ar?"rtl":"ltr";d.lang=ar?"ar":"en";try{localStorage.setItem("nbe-lang",ar?"ar":"en")}catch(e){}set()};set();
+</script>
+</body>
+</html>
