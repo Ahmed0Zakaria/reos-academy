@@ -270,6 +270,10 @@ footer .logo{color:#fff}
 .ccard p{color:var(--soft)}
 .ccard .go{margin-top:auto;padding-top:8px;color:var(--tealk);font-weight:600}
 @media(max-width:820px){.ccards{grid-template-columns:1fr;max-width:520px}}
+.js .rv.in.course.soon,.course.soon{opacity:.5;filter:grayscale(.6);cursor:default;user-select:none}
+.course.soon:hover{transform:none!important;box-shadow:none!important}
+.course .more.off{cursor:not-allowed;pointer-events:none}
+.fsoon{opacity:.55;cursor:default}
 .agree{font-size:14px;color:var(--soft);margin-top:4px}
 .agree a{color:var(--tealk)}
 .small a{color:inherit}
@@ -633,8 +637,8 @@ const reveal=root=>{(root||document).querySelectorAll(".rv:not(.in)").forEach(e=
 const mark=(sel,step=.07)=>{$$(sel).forEach((e,i)=>{if(!e.classList.contains("rv")){e.classList.add("rv");e.style.setProperty("--d",(i%4*step).toFixed(2)+"s")}});reveal()};
 function renderCourses(){
   $("#cf").innerHTML=[["all","fAll"],["gen","fGen"],["school","fSch"],["skills","fSk"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${filt==k}">${esc(t(l))}</button>`).join("");
-  $("#clist").innerHTML=C.filter(c=>filt=="all"||c.g==filt).map(c=>{const x=c[L];return `<article class="course${c.soon?" soon":""}"><span class="ctype">${esc(t(c.tag||GT[c.g]))}</span><h3>${cico(c.id)}<span>${esc(x[0])}</span></h3><div class="tags"><span class="tag ltr">${ICL}${esc(lvName(c.lv))}</span>${c.soon?`<span class="tag tsoon">${esc(t("soon"))}</span>`:""}</div><p>${esc(x[1])}</p><ul>${x[2].map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${c.soon?`<a class="more" href="https://wa.me/${WA}?text=${encodeURIComponent(t("waSoon"))}" target="_blank" rel="noopener">${esc(t("notify"))} ${arw()}</a>`:`<button class="more" type="button" data-c="${c.id}">${esc(t("book"))} ${arw()}</button>`}</article>`}).join("");
-  $("#fcourses").innerHTML=C.map(c=>`<li><a href="#courses">${esc(c[L][0])}${c.soon?` (${esc(t("soon"))})`:""}</a></li>`).join("");
+  $("#clist").innerHTML=C.filter(c=>filt=="all"||c.g==filt).map(c=>{const x=c[L];return `<article class="course${c.soon?" soon":""}"><span class="ctype">${esc(t(c.tag||GT[c.g]))}</span><h3>${cico(c.id)}<span>${esc(x[0])}</span></h3><div class="tags"><span class="tag ltr">${ICL}${esc(lvName(c.lv))}</span>${c.soon?`<span class="tag tsoon">${esc(t("soon"))}</span>`:""}</div><p>${esc(x[1])}</p><ul>${x[2].map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${c.soon?`<span class="more off" aria-disabled="true">${esc(t("soon"))}</span>`:`<button class="more" type="button" data-c="${c.id}">${esc(t("book"))} ${arw()}</button>`}</article>`}).join("");
+  $("#fcourses").innerHTML=C.map(c=>c.soon?`<li><span class="fsoon" aria-disabled="true">${esc(c[L][0])} (${esc(t("soon"))})</span></li>`:`<li><a href="#courses">${esc(c[L][0])}</a></li>`).join("");
   $("#crs").innerHTML=C.filter(c=>!c.soon).map(c=>`<option value="${c.id}">${esc(c[L][0])}</option>`).join("");
   if(S.course)$("#crs").value=S.course;
   mark("#clist .course");
